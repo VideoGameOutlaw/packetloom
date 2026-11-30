@@ -1,0 +1,12 @@
+# RFC 9293 figure 7: simultaneous open
+option nots
+option nows
+option nosack
+0 connect
++0 > S 0:0(0)
++.05 < S 0:0(0) win 5000 <mss 1000>
++0 > S. 0:0(0) ack 1
++0 state SYN-RECEIVED
++.05 < S. 0:0(0) ack 1 win 5000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 state ESTABLISHED

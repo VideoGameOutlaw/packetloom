@@ -1,0 +1,37 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go test -race -short ./...
+      - name: build the lab
+        run: go run ./cmd/packetloom lab -o "$RUNNER_TEMP/index.html"
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: fuzz each target briefly
+        run: |
+          for t in wire:FuzzTCP wire:FuzzIPv4 wire:FuzzIPv6 wire:FuzzSmallParsers pcap:FuzzRead tcp:FuzzConn \
+                   dns:FuzzParse dhcp:FuzzParse http1:FuzzRequest http2:FuzzConn http2:FuzzHPACK; do
+            go test ./${t%%:*} -run '^$' -fuzz "^${t##*:}\$" -fuzztime 15s
+          done

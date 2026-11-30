@@ -1,0 +1,18 @@
+# RFC 7323 section 2.2: scaling applies after the handshake only
+option nots
+option nosack
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000,ws 5>
++.1 < S. 0:0(0) ack 1 win 2 <mss 1000,ws 10>
++0 > . 1:1(0) ack 1
++0 write 1
++0 > P. 1:2(1) ack 1
++.1 < . 1:1(0) ack 2 win 2
++0 write 5000
++0 > . 2:1002(1000) ack 1
++0 > . 1002:2002(1000) ack 1
++.1 < . 1:1(0) ack 2002 win 2
++0 > . 2002:3002(1000) ack 1
++0 > . 3002:4002(1000) ack 1
++.1 < . 1:1(0) ack 4002 win 2
++0 > P. 4002:5002(1000) ack 1

@@ -1,0 +1,6 @@
+# RFC 9293 section 3.5: active open with all options offered
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000,sackOK,ws 5,TS val * ecr 0>
++.05 < S. 0:0(0) ack 1 win 20000 <mss 900,sackOK,ws 3,TS val 500 ecr 1000>
++0 > . 1:1(0) ack 1 <TS val * ecr 500>
++0 state ESTABLISHED

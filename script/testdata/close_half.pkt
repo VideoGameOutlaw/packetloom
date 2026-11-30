@@ -1,0 +1,14 @@
+# RFC 9293 section 3.6: data still flows after the peer closes
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++.1 < F. 1:1(0) ack 1 win 30000
++0 > . 1:1(0) ack 2
++0 write 500
++0 > P. 1:501(500) ack 2
++.1 < . 2:2(0) ack 501 win 30000
++0 state CLOSE-WAIT

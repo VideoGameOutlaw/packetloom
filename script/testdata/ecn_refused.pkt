@@ -1,0 +1,13 @@
+# RFC 3168 section 6.1.1: no ECN when the peer does not answer with ECE alone
+option ecn
+option nots
+option nows
+0 connect
++0 > SEW 0:0(0) <mss 1000,sackOK>
++.1 < S. 0:0(0) ack 1 win 60000 <mss 1000,sackOK>
++0 > . 1:1(0) ack 1
++0 write 100
++0 > P. 1:101(100) ack 1
++.1 < .E 1:1(0) ack 101 win 60000
++0 write 100
++0 > P. 101:201(100) ack 1

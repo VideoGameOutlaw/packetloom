@@ -1,0 +1,8 @@
+# RFC 4987 section 3.6: a cookie completes the handshake without state
+0 listen-cookies
++0 < S 0:0(0) win 1000 <mss 1000,sackOK,ws 4,TS val 10 ecr 0>
++0 > S. 0:0(0) ack 1
++.1 < . 1:1(0) ack 1 win 100 <TS val 11 ecr 0>
++0 state ESTABLISHED
++0 write 100
++0 > P. 1:101(100) ack 1

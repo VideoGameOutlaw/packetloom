@@ -1,0 +1,13 @@
+# RFC 8985 section 7.3: the probe prefers new data
+option nots
+option iw 2
+option nows
+0 connect
++0 > S 0:0(0) <mss 1000,sackOK>
++.1 < S. 0:0(0) ack 1 win 60000 <mss 1000,sackOK>
++0 > . 1:1(0) ack 1
++0 write 3000
++0 > . 1:1001(1000) ack 1
++0 > . 1001:2001(1000) ack 1
++.202 > P. 2001:3001(1000) ack 1
++.1 < . 1:1(0) ack 3001 win 60000

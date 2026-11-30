@@ -1,0 +1,25 @@
+# RFC 3168 section 6.1: negotiation, echo until CWR, one reduction per window
+option ecn
+option nots
+option nows
+0 connect
++0 > SEW 0:0(0) <mss 1000,sackOK>
++.1 < S.E 0:0(0) ack 1 win 60000 <mss 1000,sackOK>
++0 > . 1:1(0) ack 1
++0 write 10000
++0 > [ect] . 1:1001(1000) ack 1
++0 > [ect] . 1001:2001(1000) ack 1
++0 > [ect] . 2001:3001(1000) ack 1
++0 > [ect] . 3001:4001(1000) ack 1
++0 > [ect] . 4001:5001(1000) ack 1
++0 > [ect] . 5001:6001(1000) ack 1
++0 > [ect] . 6001:7001(1000) ack 1
++0 > [ect] . 7001:8001(1000) ack 1
++0 > [ect] . 8001:9001(1000) ack 1
++0 > [ect] P. 9001:10001(1000) ack 1
++.1 < .E 1:1(0) ack 5001 win 60000
++0 cwnd 5000
++0 < .E 1:1(0) ack 10001 win 60000
++0 cwnd 5000
++0 write 1000
++0 > [ect] P.W 10001:11001(1000) ack 1

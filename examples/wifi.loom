@@ -1,0 +1,9 @@
+# A bursty, reordering radio hop behind a wired one.
+seed 21
+host a
+router ap
+host b
+link a=10.0.1.2/24 ap=10.0.1.1/24 rate 100mbit delay 10ms
+link ap=10.0.2.1/24 b=10.0.2.2/24 rate 4mbit delay 8ms ge 0.006 0.35 0 0.5 reorder 0.03 12ms queue fqcodel 60000 ecn
+route a 0.0.0.0/0 via 10.0.1.1
+route b 0.0.0.0/0 via 10.0.2.1

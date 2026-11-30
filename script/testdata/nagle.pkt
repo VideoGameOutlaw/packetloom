@@ -1,0 +1,16 @@
+# RFC 9293 section 3.7.4: Nagle holds a small segment while data is in flight
+option nagle
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 write 100
++0 > P. 1:101(100) ack 1
++0 write 100
++0 write 100
++0 quiet
++.1 < . 1:1(0) ack 101 win 30000
++0 > P. 101:301(200) ack 1

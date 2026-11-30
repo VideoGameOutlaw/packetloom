@@ -1,0 +1,9 @@
+# RFC 9293 section 3.5: a lost SYN-ACK is repeated, and on a repeated SYN
+option nots
+option nows
+option nosack
+0 listen
++0 < S 0:0(0) win 1000 <mss 1000>
++0 > S. 0:0(0) ack 1
++.2 < S 0:0(0) win 1000 <mss 1000>
++0 > S. 0:0(0) ack 1

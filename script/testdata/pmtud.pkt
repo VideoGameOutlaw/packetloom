@@ -1,0 +1,19 @@
+# RFC 1191: a smaller path MTU resegments outstanding data
+option notlp
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 write 2000
++0 > . 1:1001(1000) ack 1
++0 > P. 1001:2001(1000) ack 1
++.05 mtu 640 1
++0 > . 1:601(600) ack 1
++0 > . 601:1001(400) ack 1
++0 > . 1001:1601(600) ack 1
++0 > P. 1601:2001(400) ack 1
++.1 < . 1:1(0) ack 2001 win 30000
++0 cwnd 10000

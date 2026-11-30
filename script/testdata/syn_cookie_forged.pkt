@@ -1,0 +1,4 @@
+# RFC 4987 section 3.6: a guessed cookie is refused
+0 listen-cookies
++0 < . 1:1(0) ack 12345 win 100
++0 > R 12345:12345(0)

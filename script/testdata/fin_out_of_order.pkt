@@ -1,0 +1,16 @@
+# RFC 9293 section 3.10.7.4: FIN waits for the data before it
+option nots
+option nosack
+option nows
+0 listen
++0 < S 0:0(0) win 30000 <mss 1000>
++0 > S. 0:0(0) ack 1
++.1 < . 1:1(0) ack 1 win 30000
++0 < F. 1001:1001(0) ack 1 win 30000
++0 > . 1:1(0) ack 1
++0 state ESTABLISHED
++0 < . 1:1001(1000) ack 1 win 30000
++0 > . 1:1(0) ack 1002
++0 state CLOSE-WAIT
++0 read 1000
++0 eof

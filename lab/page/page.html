@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packetloom</title>
+<meta name="description" content="A userspace network stack and a deterministic simulator, laid open packet by packet.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
+<div class="desk">
+  <aside class="index">
+    <header>
+      <div class="office">Simulated telegraph office</div>
+      <h1>Packetloom</h1>
+      <p class="motto">A network stack in Go, every packet entered in the ledger.</p>
+    </header>
+    <ol id="scenarios" aria-label="Scenarios"></ol>
+    <a class="src" href="https://github.com/VideoGameOutlaw/packetloom">Source and notes</a>
+  </aside>
+  <main>
+    <section class="head">
+      <div class="lede"><h2 id="title"></h2><p id="text"></p></div>
+      <div class="facts" id="facts"></div>
+    </section>
+    <div class="bar">
+      <div class="runs" id="runs" role="group" aria-label="Variant"></div>
+      <div class="legend" id="legend"></div>
+      <div class="tools">
+        <button id="back" title="Previous packet" aria-label="Previous packet">&#8249;</button>
+        <button id="play" aria-label="Play">Play</button>
+        <button id="fwd" title="Next packet" aria-label="Next packet">&#8250;</button>
+        <button id="out" title="Show more time" aria-label="Show more time">&minus;</button>
+        <button id="in" title="Show less time" aria-label="Show less time">+</button>
+        <output id="clock"></output>
+      </div>
+    </div>
+    <div class="loom"><canvas id="loom" tabindex="0" aria-label="Time-sequence diagram. Arrow keys step between packets."></canvas></div>
+    <div class="charts"><canvas id="charts" tabindex="0" role="slider" aria-label="Time" aria-valuemin="0"></canvas></div>
+  </main>
+  <section class="telegram" aria-live="polite">
+    <div class="form" id="form"></div>
+  </section>
+</div>
+<script>/*DISSECT*/</script>
+<script>const DATA = /*DATA*/null;</script>
+<script>/*LAB*/</script>
+</body>
+</html>

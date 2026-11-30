@@ -1,0 +1,7 @@
+# RFC 7323 section 2.2: no scaling unless both sides offer it
+option nots
+option nosack
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000,ws 5>
++.1 < S. 0:0(0) ack 1 win 1000 <mss 1000>
++0 > . 1:1(0) ack 1 win 65535

@@ -1,0 +1,13 @@
+# Three switches in a loop: spanning tree blocks one port, and heals the
+# network when a link is cut at 70 s. Try: packetloom run -t 200s examples/ring.loom
+host a
+host b
+switch s1 stp priority 4096
+switch s2 stp
+switch s3 stp
+link a=10.0.0.1/24 s1 rate 10mbit
+link s1 s2 rate 10mbit delay 1ms
+link s2 s3 rate 10mbit delay 1ms
+link s3 s1 rate 10mbit delay 1ms
+link b=10.0.0.2/24 s3 rate 10mbit
+at 70s down s1 s3

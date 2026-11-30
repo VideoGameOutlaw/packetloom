@@ -1,0 +1,6 @@
+# RFC 9293 section 3.10.7.3: RST with acceptable ACK refuses
+0 connect
++0 > S 0:0(0)
++.1 < R. 0:0(0) ack 1 win 0
++0 state CLOSED
++0 error tcp: connection refused

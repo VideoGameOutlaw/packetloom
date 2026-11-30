@@ -1,0 +1,10 @@
+# RFC 9293 figure 8: recovery from an old duplicate SYN
+option nots
+option nows
+option nosack
+0 listen
++0 < S 0:0(0) win 1000 <mss 1000>
++0 > S. 0:0(0) ack 1
++.1 < R 1:1(0) win 0
++0 < S 0:0(0) win 1000 <mss 1000>
++0 > S. 0:0(0) ack 1

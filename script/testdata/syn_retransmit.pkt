@@ -1,0 +1,9 @@
+# RFC 6298 section 2: initial RTO of one second, doubling
+option maxretries 3
+0 connect
++0 > S 0:0(0)
++1 > S 0:0(0)
++2 > S 0:0(0)
++4 > S 0:0(0)
++8 state CLOSED
++0 error tcp: connection timed out

@@ -1,0 +1,5 @@
+# RFC 9293 section 3.10.7.3: RST without ACK in SYN-SENT is ignored
+0 connect
++0 > S 0:0(0)
++.1 < R 0:0(0) win 0
++0 state SYN-SENT

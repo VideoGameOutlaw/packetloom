@@ -1,0 +1,14 @@
+# RFC 9293 section 3.7.4: full segments are not delayed
+option nagle
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 write 2500
++0 > . 1:1001(1000) ack 1
++0 > . 1001:2001(1000) ack 1
++.1 < . 1:1(0) ack 2001 win 30000
++0 > P. 2001:2501(500) ack 1

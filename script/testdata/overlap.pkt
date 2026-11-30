@@ -1,0 +1,16 @@
+# RFC 9293 section 3.10.7.4: overlapping segments are trimmed
+option nots
+option nosack
+option nows
+0 listen
++0 < S 0:0(0) win 30000 <mss 1000>
++0 > S. 0:0(0) ack 1
++.1 < . 1:1(0) ack 1 win 30000
++0 < . 1:601(600) ack 1 win 30000
++0 > . 1:1(0) ack 601
++0 < . 301:1301(1000) ack 1 win 30000
++0 > . 1:1(0) ack 1301
++0 rcvd 1300
++0 < . 1:601(600) ack 1 win 30000
++0 > . 1:1(0) ack 1301
++0 rcvd 1300

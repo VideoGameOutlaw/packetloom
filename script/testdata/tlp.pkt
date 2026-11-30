@@ -1,0 +1,14 @@
+# RFC 8985 section 7.3: after two RTTs of silence the last segment is probed
+option nots
+option nows
+0 connect
++0 > S 0:0(0) <mss 1000,sackOK>
++.1 < S. 0:0(0) ack 1 win 60000 <mss 1000,sackOK>
++0 > . 1:1(0) ack 1
++0 write 2000
++0 > . 1:1001(1000) ack 1
++0 > P. 1001:2001(1000) ack 1
++.202 > P. 1001:2001(1000) ack 1
++.1 < . 1:1(0) ack 1 win 60000 <sack 1001:2001>
++0 > . 1:1001(1000) ack 1
++.1 < . 1:1(0) ack 2001 win 60000

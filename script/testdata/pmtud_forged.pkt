@@ -1,0 +1,13 @@
+# RFC 5927 section 7.2: an ICMP error about data not in flight is ignored
+option notlp
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 write 1000
++0 > P. 1:1001(1000) ack 1
++.05 mtu 640 5000
++0 quiet

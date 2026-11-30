@@ -1,0 +1,11 @@
+# RFC 7323 section 4.3: out-of-order data does not advance TS.Recent
+option nows
+option nosack
+0 connect
++0 > S 0:0(0)
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000,TS val 500 ecr 0>
++0 > . 1:1(0) ack 1
++.1 < . 101:201(100) ack 1 win 30000 <TS val 900 ecr 1000>
++0 > . 1:1(0) ack 1 <TS val * ecr 500>
++.1 < . 1:101(100) ack 1 win 30000 <TS val 800 ecr 1000>
++0 > . 1:1(0) ack 201 <TS val * ecr 800>

@@ -1,0 +1,15 @@
+# RFC 9293 section 3.6: FIN follows queued data
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 write 1500
++0 > . 1:1001(1000) ack 1
++0 > P. 1001:1501(500) ack 1
++0 close
++0 > F. 1501:1501(0) ack 1
++.1 < . 1:1(0) ack 1502 win 30000
++0 state FIN-WAIT-2

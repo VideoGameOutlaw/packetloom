@@ -1,0 +1,20 @@
+# RFC 5681 section 3.1: slow start opens by the bytes acknowledged
+option iw 2
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 write 10000
++0 > . 1:1001(1000) ack 1
++0 > . 1001:2001(1000) ack 1
++.1 < . 1:1(0) ack 1001 win 30000
++0 > . 2001:3001(1000) ack 1
++0 > . 3001:4001(1000) ack 1
++0 cwnd 3000
++0 < . 1:1(0) ack 2001 win 30000
++0 > . 4001:5001(1000) ack 1
++0 > . 5001:6001(1000) ack 1
++0 cwnd 4000

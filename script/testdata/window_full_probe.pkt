@@ -1,0 +1,14 @@
+# RFC 9293 section 3.10.7.4: a probe of a closed window is answered
+option rcvbuf 1000
+option nots
+option nosack
+option nows
+0 listen
++0 < S 0:0(0) win 30000 <mss 1000>
++0 > S. 0:0(0) ack 1
++.1 < . 1:1(0) ack 1 win 30000
++0 < . 1:1001(1000) ack 1 win 30000
++0 > . 1:1(0) ack 1001 win 0
++.5 < . 1001:1002(1) ack 1 win 30000
++0 > . 1:1(0) ack 1001 win 0
++0 rcvd 1000

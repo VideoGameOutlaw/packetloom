@@ -1,0 +1,13 @@
+# RFC 9293 section 3.10.5: abort sends RST
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 write 100
++0 > P. 1:101(100) ack 1
++0 abort
++0 > R. 101:101(0) ack 1
++0 state CLOSED

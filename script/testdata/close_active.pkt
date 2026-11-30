@@ -1,0 +1,18 @@
+# RFC 9293 figure 12: normal close
+option timewait 500
+option nots
+option nosack
+option nows
+0 connect
++0 > S 0:0(0) win 65535 <mss 1000>
++.1 < S. 0:0(0) ack 1 win 30000 <mss 1000>
++0 > . 1:1(0) ack 1
++0 close
++0 > F. 1:1(0) ack 1
++0 state FIN-WAIT-1
++.1 < . 1:1(0) ack 2 win 30000
++0 state FIN-WAIT-2
++.1 < F. 1:1(0) ack 2 win 30000
++0 > . 2:2(0) ack 2
++0 state TIME-WAIT
++.6 state CLOSED

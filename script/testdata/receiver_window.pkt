@@ -1,0 +1,17 @@
+# RFC 9293 section 3.8.6.2.2: the receiver opens its window by useful amounts
+option rcvbuf 4000
+option nots
+option nosack
+option nows
+0 listen
++0 < S 0:0(0) win 30000 <mss 1000>
++0 > S. 0:0(0) ack 1 win 4000
++.1 < . 1:1(0) ack 1 win 30000
++0 < . 1:1001(1000) ack 1 win 30000
++0 > . 1:1(0) ack 1001 win 3000
++0 < . 1001:4001(3000) ack 1 win 30000
++0 > . 1:1(0) ack 4001 win 0
++0 read 100
++0 quiet
++0 read 1900
++0 > . 1:1(0) ack 4001 win 2000

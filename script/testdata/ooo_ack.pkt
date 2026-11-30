@@ -1,0 +1,13 @@
+# RFC 5681 section 4.2: out-of-order data is acknowledged at once
+option nots
+option nosack
+option nows
+0 listen
++0 < S 0:0(0) win 30000 <mss 1000>
++0 > S. 0:0(0) ack 1
++.1 < . 1:1(0) ack 1 win 30000
++0 < . 1001:2001(1000) ack 1 win 30000
++0 > . 1:1(0) ack 1
++0 < . 1:1001(1000) ack 1 win 30000
++0 > . 1:1(0) ack 2001
++0 rcvd 2000

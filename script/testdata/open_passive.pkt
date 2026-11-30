@@ -1,0 +1,6 @@
+# RFC 9293 section 3.5: passive open echoes only offered options
+0 listen
++0 < S 0:0(0) win 1000 <mss 900,sackOK>
++0 > S. 0:0(0) ack 1 <mss 1000,sackOK>
++.1 < . 1:1(0) ack 1 win 1000
++0 state ESTABLISHED
