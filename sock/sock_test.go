@@ -229,9 +229,9 @@ func TestHelperServer(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	fmt.Printf("LISTEN %s\n", u.LocalAddr())
 	srv := &http.Server{Handler: handler()}
-	go srv.Serve(n.Listen(80, tcp.Config{}, 16))
+	go srv.Serve(n.Listen(80, tcp.Config{}, 16)) // the port is open before the address is announced
+	fmt.Printf("LISTEN %s\n", u.LocalAddr())
 	io.Copy(io.Discard, os.Stdin) // until the parent goes away
 	os.Exit(0)
 }
